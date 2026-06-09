@@ -1,4 +1,4 @@
-# TaskUno: Microservices Architecture
+# SprintCore: Microservices Architecture
 ## Product Requirements Document & Backend Interview Guide
 
 ---
@@ -20,7 +20,7 @@
 
 ## Executive Summary
 
-TaskUno is a comprehensive task and project management platform built using a microservices architecture. The system enables organizations to manage projects, tasks, teams, and workflows efficiently.
+SprintCore is a comprehensive task and project management platform built using a microservices architecture. The system enables organizations to manage projects, tasks, teams, and workflows efficiently.
 
 **Key Highlights:**
 - 6 microservices with API Gateway pattern
@@ -29,14 +29,13 @@ TaskUno is a comprehensive task and project management platform built using a mi
 - Production deployment on AWS EC2
 - HTTPS enabled with Nginx reverse proxy
 - Supabase PostgreSQL database with connection pooling
-
 ---
 
 ## System Architecture
 
 ### High-Level Architecture
 
-The TaskUno system follows a microservices architecture pattern with:
+The SprintCore system follows a microservices architecture pattern with:
 
 1. **API Gateway** - Single entry point for all client requests
 2. **Auth Service** - Authentication and authorization
@@ -244,7 +243,7 @@ CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ### Docker Networking
 
-**Network:** `taskuno-network` (Custom bridge network)
+**Network:** `SprintCore-network` (Custom bridge network)
 
 **Network Benefits:**
 - Service discovery via container names
@@ -305,7 +304,7 @@ Services communicate using container names:
 Services couldn't communicate using `localhost`. Each container has its own network namespace, so `localhost` refers to the container itself, not other containers.
 
 **Solution:**
-1. Created custom Docker network: `taskuno-network`
+1. Created custom Docker network: `SprintCore-network`
 2. Connected all containers to this network
 3. Updated service URLs to use container names:
    - `http://auth-service:8001` instead of `http://localhost:8001`
@@ -314,11 +313,11 @@ Services couldn't communicate using `localhost`. Each container has its own netw
 **Implementation:**
 ```bash
 # Create network
-docker network create taskuno-network
+docker network create SprintCore-network
 
 # Start container on network
 docker run -d --name auth-service \
-  --network taskuno-network \
+  --network SprintCore-network \
   -p 8001:8001 \
   auth-service:latest
 ```
@@ -427,7 +426,7 @@ The API Gateway serves as a single entry point for all client requests:
 #### Q5: How does Docker networking work in your setup?
 
 **Answer:**
-- **Custom Bridge Network:** Created `taskuno-network` for service isolation
+- **Custom Bridge Network:** Created `SprintCore-network` for service isolation
 - **Service Discovery:** Docker's built-in DNS resolves container names
 - **Internal Communication:** Services communicate using container names (e.g., `http://auth-service:8001`)
 - **Port Mapping:** External ports mapped to container ports (e.g., `-p 8000:8000`)
@@ -522,7 +521,7 @@ The API Gateway serves as a single entry point for all client requests:
 
 ## Conclusion
 
-TaskUno demonstrates a production-ready microservices architecture with:
+SprintCore demonstrates a production-ready microservices architecture with:
 - Well-structured service separation
 - Docker containerization with custom networking
 - Automated CI/CD pipeline
@@ -551,7 +550,7 @@ docker logs <container-name> --tail 50
 docker restart <container-name>
 
 # View network
-docker network inspect taskuno-network
+docker network inspect SprintCore-network
 
 # Test service connectivity
 docker exec api-gateway curl http://auth-service:8001/health
